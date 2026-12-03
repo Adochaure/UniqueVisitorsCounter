@@ -2,6 +2,7 @@ import * as React from 'react';
 import { inject } from '@vercel/analytics';
 import { createCounter } from 'unique-visitor-counter';
 import { createRoot } from 'react-dom/client';
+import { Dithering } from '@paper-design/shaders-react';
 import { CopyButton } from './components/CopyButton.jsx';
 
 inject();
@@ -91,78 +92,19 @@ if (downloadCount) {
 const homeHero = document.querySelector('.home-hero');
 const homeDetails = document.querySelector('.home-details');
 const homeDetailSections = [...document.querySelectorAll('.home-details section')];
-const ditherCanvas = document.querySelector('.hero-dither');
-if (ditherCanvas) {
-  const context = ditherCanvas.getContext('2d');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const ditherMatrix = [
-    [0, 8, 2, 10],
-    [12, 4, 14, 6],
-    [3, 11, 1, 9],
-    [15, 7, 13, 5],
-  ];
-  let ditherFrame = 0;
-  let lastDitherFrame = 0;
-  const renderDither = () => {
-    const bounds = ditherCanvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const width = Math.max(1, Math.ceil(bounds.width * ratio));
-    const height = Math.max(1, Math.ceil(bounds.height * ratio));
-    if (ditherCanvas.width !== width) ditherCanvas.width = width;
-    if (ditherCanvas.height !== height) ditherCanvas.height = height;
-    context.clearRect(0, 0, width, height);
-
-    const spacing = 7 * ratio;
-    const time = performance.now() * 0.001;
-    const columns = Math.ceil(width / spacing);
-    const rows = Math.ceil(height / spacing);
-    for (let row = 0; row < rows; row += 1) {
-      const y = row * spacing + spacing / 2;
-      const verticalFade = Math.max(0, 1 - y / height);
-      for (let column = 0; column < columns; column += 1) {
-        const x = column * spacing + spacing / 2;
-        const horizontalFade = Math.max(0, 1 - Math.abs(x - width / 2) / (width * 0.68));
-        const intensity = verticalFade * horizontalFade * 0.56;
-        const threshold = (ditherMatrix[row % 4][column % 4] + 0.5) / 16;
-        if (intensity <= threshold) continue;
-        const seed = Math.sin((column + 1) * 127.1 + (row + 1) * 311.7) * 43758.5453;
-        const random = seed - Math.floor(seed);
-        const baseRadius = (1.15 + random * 0.8) * ratio;
-        const phase = random * Math.PI * 2;
-        const pulse = reduceMotion.matches ? 1 : 1 + Math.sin(time * 1.7 + phase) * 0.2;
-        const radius = baseRadius * pulse;
-        context.globalAlpha = 0.72 * (0.82 + random * 0.18);
-        context.fillStyle = '#170026';
-        context.fillRect(Math.round(x - radius), Math.round(y - radius), Math.ceil(radius * 2), Math.ceil(radius * 2));
-      }
-    }
-    context.globalAlpha = 1;
-  };
-  const animateDither = (time) => {
-    ditherFrame = 0;
-    if (time - lastDitherFrame < 33) {
-      ditherFrame = window.requestAnimationFrame(animateDither);
-      return;
-    }
-    lastDitherFrame = time;
-    renderDither();
-    if (!reduceMotion.matches) ditherFrame = window.requestAnimationFrame(animateDither);
-  };
-  renderDither();
-  if (!reduceMotion.matches) ditherFrame = window.requestAnimationFrame(animateDither);
-  window.addEventListener('resize', () => {
-    renderDither();
-    if (!reduceMotion.matches && !ditherFrame) ditherFrame = window.requestAnimationFrame(animateDither);
-  }, { passive: true });
-  reduceMotion.addEventListener('change', () => {
-    if (reduceMotion.matches && ditherFrame) {
-      window.cancelAnimationFrame(ditherFrame);
-      ditherFrame = 0;
-      renderDither();
-    } else if (!reduceMotion.matches && !ditherFrame) {
-      ditherFrame = window.requestAnimationFrame(animateDither);
-    }
-  });
+const ditherMount = document.querySelector('.hero-dither');
+if (ditherMount) {
+  createRoot(ditherMount).render(React.createElement(Dithering, {
+    width: '100%',
+    height: '100%',
+    colorBack: '#faf9f6',
+    colorFront: '#23003f',
+    speed: 1,
+    type: '4x4',
+    shape: 'simplex',
+    size: 2.5,
+    offsetX: -0.45,
+  }));
 }
 if (homeHero || homeDetailSections.length > 0) {
   document.body.classList.add('scroll-effects-ready');
