@@ -57,6 +57,19 @@ if (installCopySlot) {
   });
 }
 
+const downloadStat = document.querySelector('.download-stat');
+const headerStats = document.querySelector('.header-stats');
+const packageManagerTabs = document.querySelector('.package-manager-tabs');
+const packageManagerRow = document.querySelector('.package-manager-row');
+const mobileStatsLayout = window.matchMedia('(max-width: 480px)');
+const placeDownloadStat = () => {
+  if (!downloadStat || !headerStats || !packageManagerRow) return;
+  if (mobileStatsLayout.matches) packageManagerRow.append(downloadStat);
+  else headerStats.prepend(downloadStat);
+};
+mobileStatsLayout.addEventListener('change', placeDownloadStat);
+placeDownloadStat();
+
 const downloadCount = document.querySelector('#download-count');
 if (downloadCount) {
   const packageName = 'unique-visitor-counter';
@@ -109,16 +122,20 @@ if (ditherMount) {
 if (homeHero || homeDetailSections.length > 0) {
   document.body.classList.add('scroll-effects-ready');
 
-  if (homeHero && homeDetails && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (homeHero && homeDetails) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollFrame = 0;
     const updateHeroOnScroll = () => {
       scrollFrame = 0;
       const distance = Math.max(1, window.innerHeight);
       const detailsTop = homeDetails.getBoundingClientRect().top;
       const progress = Math.min(1, Math.max(0, (window.innerHeight - detailsTop) / distance));
-      homeHero.style.setProperty('--hero-scroll-opacity', (1 - progress).toFixed(3));
-      homeHero.style.setProperty('--hero-scroll-offset', `${-18 * progress}px`);
-      homeHero.style.setProperty('--hero-scroll-blur', `${6 * progress}px`);
+      document.documentElement.style.setProperty('--hero-shader-opacity', (0.65 * (1 - progress)).toFixed(3));
+      if (!reduceMotion) {
+        homeHero.style.setProperty('--hero-scroll-opacity', (1 - progress).toFixed(3));
+        homeHero.style.setProperty('--hero-scroll-offset', `${-18 * progress}px`);
+        homeHero.style.setProperty('--hero-scroll-blur', `${6 * progress}px`);
+      }
     };
     window.addEventListener('scroll', () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeroOnScroll);

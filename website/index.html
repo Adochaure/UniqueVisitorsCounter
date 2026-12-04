@@ -36,9 +36,10 @@
   </head>
   <body>
     <main class="page">
+      <div class="hero-dither" aria-hidden="true"></div>
       <div class="content">
         <div class="home-hero">
-        <div class="hero-dither" aria-hidden="true"></div>
+        <div class="hero-card">
         <header class="topline fade-in fade-late">
           <div class="brand-release">
             <a class="brand-mark" href="/" aria-label="Unique Visitor Counter home"><img src="https://ik.imagekit.io/adochaure/uvc_icon.webp" alt="Unique Visitor Counter logo" width="24" height="24" /></a>
@@ -54,12 +55,14 @@
         </section>
         <p class="home-lede">A lightweight JavaScript package for displaying a lifetime unique visitor count on your website. Use the ready-made React component or call the SDK from JavaScript, Vue, Angular, or Svelte.</p>
           <div class="install-commands fade-in fade-command" aria-label="Install command">
+            <div class="package-manager-row">
             <div class="package-manager-tabs" role="group" aria-label="Choose a package manager">
               <span class="package-manager-indicator" aria-hidden="true"></span>
               <button class="package-manager-tab" type="button" data-package-manager="npm" aria-pressed="true">npm</button>
               <button class="package-manager-tab" type="button" data-package-manager="yarn" aria-pressed="false">yarn</button>
               <button class="package-manager-tab" type="button" data-package-manager="pnpm" aria-pressed="false">pnpm</button>
               <button class="package-manager-tab" type="button" data-package-manager="bun" aria-pressed="false">bun</button>
+            </div>
             </div>
             <div class="install-command">
               <span class="install-command-text"><span id="install-command-action">npm install</span>&nbsp;<strong>unique-visitor-counter@latest</strong></span>
@@ -71,6 +74,7 @@
           <span class="right-links"><a href="https://github.com/Adochaure/UniqueVisitorsCounter" target="_blank" rel="noreferrer">[github]</a><a href="https://www.npmjs.com/package/unique-visitor-counter" target="_blank" rel="noreferrer">[npm]</a></span>
         </nav>
         <p class="microcopy fade-in fade-late">A simple lifetime count. No cookies, IP tracking, or fingerprinting.</p>
+        </div>
         <a class="scroll-cue" href="#home-details" aria-label="Scroll down to learn more">
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3.5v12m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
