@@ -112,7 +112,7 @@ if (ditherMount) {
     height: '100%',
     colorBack: '#faf9f6',
     colorFront: '#23003f',
-    speed: 1,
+    speed: 0.2,
     type: '4x4',
     shape: 'simplex',
     size: 2.5,
