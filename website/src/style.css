@@ -80,6 +80,9 @@ a:hover { color: var(--accent); }
 .left-links { display: inline-flex; gap: 12px; }
 .right-links { display: inline-flex; gap: 11px; }
 .microcopy { margin: -20px 0 0; color: #9a968e; font-size: 11px; }
+.usefulshelf-badge { display: flex; width: max-content; min-height: 34px; align-items: center; justify-content: center; margin: 18px auto 0; padding: 0 13px; background: var(--accent); color: #fff; font: 11px 'DM Mono', ui-monospace, monospace; transition: background-color 160ms ease, color 160ms ease; }
+.usefulshelf-badge:hover,.usefulshelf-badge:focus-visible { background: #38204a; color: #fff; }
+.usefulshelf-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .scroll-cue { position: absolute; bottom: 0; left: 50%; display: grid; width: 38px; height: 42px; place-items: start center; color: #a09b92; transform: translateX(-50%); }
 .scroll-cue:hover,.scroll-cue:focus-visible { color: var(--accent); }
 .scroll-cue:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
