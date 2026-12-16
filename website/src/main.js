@@ -89,7 +89,10 @@ if (downloadCount) {
         throw new Error('npm Downloads API returned an invalid count');
       }
 
-      downloadCount.textContent = result.downloads.toLocaleString();
+      downloadCount.textContent =
+  result.downloads >= 1000
+    ? `${parseFloat((result.downloads / 1000).toFixed(2))}k+`
+    : result.downloads.toString();
       downloadCount.closest('.download-stat')?.setAttribute(
         'aria-label',
         `${result.downloads.toLocaleString()} npm downloads in the last 18 months`,
